@@ -50,17 +50,6 @@ const PeakColorFixed = "rgb(251, 174, 38)";    // Do not touch - this value is a
 const MeterTiltCalibration = -900;    // Do not touch - this value is automatically updated via the config file
 
   const plugin_version = "1.0";
-  const updateInfo = true;
-
-  const plugin_name = "MetricsMonitor";
-  const plugin_path = "https://raw.githubusercontent.com/nuscarrick/RadioDataCenter-MetricsMonitor/";
-  const plugin_JSfile = "main/plugins/MetricsMonitor/metricsmonitor.js";
-
-  const CHECK_FOR_UPDATES = updateInfo;
-  const pluginSetupOnlyNotify = true;
-  const pluginName = plugin_name;
-  const pluginHomepageUrl = "https://github.com/nuscarrick/RadioDataCenter-MetricsMonitor/releases";
-  const pluginUpdateUrl = plugin_path + plugin_JSfile;
 
   const CONFIG = {
     MODULE_SEQUENCE: Array.isArray(MODULE_SEQUENCE) ? MODULE_SEQUENCE : [0],
@@ -632,45 +621,6 @@ function syncTextWebSocketMode(isInitial) {
     document.head.appendChild(style);
   }
 
-  function checkUpdate(setupOnly, pluginName, urlUpdateLink, urlFetchLink) {
-    const isSetupPath = (window.location.pathname || "/").indexOf("/setup") >= 0;
-    const ver = typeof plugin_version !== "undefined" ? plugin_version : "Unknown";
-
-    fetch(urlFetchLink, { cache: "no-store" })
-      .then((r) => r.text())
-      .then((txt) => {
-        let remoteVer = "Unknown";
-        const match = txt.match(/const\s+plugin_version\s*=\s*['"]([^'"]+)['"]/);
-        if (match) remoteVer = match[1];
-
-        if (remoteVer !== "Unknown" && remoteVer !== ver) {
-          mmLog("log", `Update available: ${ver} -> ${remoteVer}`);
-          if (!setupOnly || isSetupPath) {
-            const settings = document.getElementById("plugin-settings");
-            if (settings) settings.innerHTML += `<br><a href="${urlUpdateLink}" target="_blank">[${pluginName}] Update: ${ver} -> ${remoteVer}</a>`;
-            const updateIcon =
-              document.querySelector(".wrapper-outer #navigation .sidenav-content .fa-puzzle-piece") ||
-              document.querySelector(".wrapper-outer .sidenav-content") ||
-              document.querySelector(".sidenav-content");
-            if (updateIcon) {
-              const redDot = document.createElement("span");
-              redDot.style.cssText = `
-                display: block;
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background-color: #FE0830;
-                margin-left: 82px;
-                margin-top: -12px;
-              `;
-              updateIcon.appendChild(redDot);
-            }
-          }
-        }
-      })
-      .catch((e) => { mmLog("error", `Update check for ${pluginName} failed`, e); });
-  }
-
   function installMpxSignalToggleHandlerOnce() {
     window.MetricsMonitor = window.MetricsMonitor || {};
     if (window.MetricsMonitor._mmMpxSignalDelegated) return;
@@ -989,7 +939,6 @@ function syncTextWebSocketMode(isInitial) {
       .catch((err) => { mmLog("error", "Load error", err); });
   }
 
-  if (CHECK_FOR_UPDATES) checkUpdate(pluginSetupOnlyNotify, pluginName, pluginHomepageUrl, pluginUpdateUrl);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 
