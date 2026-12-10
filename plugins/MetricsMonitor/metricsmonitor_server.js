@@ -33,7 +33,15 @@ const dgram = require("dgram"); // Required for UDP communication
 // Import core server utilities for logging and configuration
 // These paths assume the standard file structure of the FM-DX-Webserver
 const { logInfo, logError, logWarn } = require("./../../server/console");
-const { internalHeaders } = require("./../../server/helpers/internalAuth");
+// Optional: only the FMSCAN core has internalAuth (start-up secret for the
+// internal /data_plugins socket). Cores without it don't check the secret, so
+// the socket simply goes without it there.
+let internalHeaders = () => ({});
+try {
+  ({ internalHeaders } = require("./../../server/helpers/internalAuth"));
+} catch (err) {
+  if (err.code !== "MODULE_NOT_FOUND") throw err;
+}
 const mainConfig = require("./../../config.json");
 
 // Optional: older webservers have no Slack helper. Losing the alert is bad;
