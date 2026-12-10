@@ -13,6 +13,8 @@
 /////////////////////////////////////////////////////////////////
 
 (() => {
+  // Plugin texts from plugins/MetricsMonitor/locales (window.t: `t` is a local name in several drawing functions).
+  const mmText = (key, fallback) => (typeof window !== 'undefined' && typeof window.t === 'function' ? window.t(key, fallback) : fallback);
 const sampleRate = 192000;    // Do not touch - this value is automatically updated via the config file
 const MPXmode = "auto";    // Do not touch - this value is automatically updated via the config file
 const MPXStereoDecoder = "off";    // Do not touch - this value is automatically updated via the config file
@@ -1422,7 +1424,7 @@ function replaceMainCanvasIfRequired() {
 
   rightCol.innerHTML = `
       <div style="width:100%; transition: transform 0.3s ease; padding-top: 5px;" id="cv-signal-values-wrapper" data-mm-signal="values-wrapper">
-        <h2 class="cv-signal-heading">SIGNAL</h2>
+        <h2 class="cv-signal-heading">${mmText('plugin.metricsMonitor.SIGNAL', 'SIGNAL')}</h2>
         <div class="cv-highest-container">
           <i class="fa-solid fa-arrow-up" style="font-size:10px; margin-right: 4px;"></i>
           <span id="cv-signal-highest" data-mm-signal="highest">---</span>&nbsp;
@@ -1435,7 +1437,7 @@ function replaceMainCanvasIfRequired() {
         <div class="cv-signal-unit signal-units">dBf</div>
       </div>
       <div id="cv-multipath" class="cv-multipath-container" data-mm-signal="multipath-container">
-        Multipath: <span id="cv-multipath-val" data-mm-signal="multipath-value">--%</span>
+        ${mmText('plugin.metricsMonitor.multipath', 'Multipath')}: <span id="cv-multipath-val" data-mm-signal="multipath-value">--%</span>
       </div>
   `;
 

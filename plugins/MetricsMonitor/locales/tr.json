@@ -1,0 +1,41 @@
+{
+  "plugin": {
+    "mpxSignal": "MPX/Sinyal",
+    "metricsMonitor": {
+      "spectrumView": "Spektrum görüntüsü",
+      "clickPlayToShow": "Göstermek için oynat düğmesine tıklayın",
+      "left": "SOL",
+      "right": "SAĞ",
+      "signal": "Sinyal",
+      "clickHereOrPressNumber": "Tıklayın veya bir sayı tuşuna basın",
+      "connectionIssueTitle": "Bağlantı sorunu",
+      "connectionIssueMessage": "MPX verisi gelmiyor — bu genellikle yavaş veya kararsız bir bağlantıdan kaynaklanır. Sayfayı yenilemeyi deneyin.",
+      "toChangeDisplayMode": "görüntü modunu değiştirmek için.",
+      "power": "GÜÇ",
+      "waitingForData": "Veri bekleniyor...",
+      "fmAudioSpectrum": "FM Ses Spektrumu",
+      "fmBasebandSpectrum": "FM Temel Bant (Baseband) Spektrumu",
+      "mpxSpectrum": "MPX Spektrumu",
+      "spectrumAnalyzer": "Spektrum Analizörü",
+      "oscilloscope": "Osiloskop",
+      "SIGNAL": "SİNYAL",
+      "multipath": "Çok Yollu",
+      "waveform": "Dalga Formu",
+      "zoomControls": "Yakınlaştırma Kontrolleri",
+      "scrollWheel": "Fare tekerleği: Yatay yakınlaştırma",
+      "ctrlScrollWheel": "Ctrl + Fare tekerleği: Dikey yakınlaştırma",
+      "leftClickDrag": "Sol tıklama + Sürükle: Görüntüyü kaydır",
+      "rightClick": "Sağ tıklama: Yakınlaştırmayı sıfırla",
+      "ctrlArrows": "Ctrl + Oklar: İnce ayar",
+      "ctrlSpace": "Ctrl + Boşluk: Sıfırla",
+      "analyzerZoomControls": "Sinyal Grafiği Yakınlaştırma Kontrolleri",
+      "analyzerScrollWheel": "Fare tekerleği  Yatay yakınlaştırma (zaman)",
+      "analyzerCtrlScrollWheel": "Ctrl + Fare tekerleği  Dikey yakınlaştırma (seviye)",
+      "analyzerLeftClickDrag": "Sol tıklama + Sürükle  Dikey kaydır",
+      "analyzerRightClick": "Sağ tıklama  Yakınlaştırmayı sıfırla",
+      "analyzerCtrlArrowsVertical": "Ctrl + ↑ / ↓  Dikey yakınlaştır/uzaklaştır",
+      "analyzerCtrlArrowsHorizontal": "Ctrl + ← / →  Yatay yakınlaştır/uzaklaştır",
+      "analyzerCtrlSpace": "Ctrl + Boşluk  Yakınlaştırmayı sıfırla"
+    }
+  }
+}

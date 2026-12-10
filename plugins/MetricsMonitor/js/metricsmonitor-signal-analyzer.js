@@ -14,6 +14,8 @@
 
 
 (() => {
+  // Plugin texts from plugins/MetricsMonitor/locales (window.t: `t` is a local name in several drawing functions).
+  const mmText = (key, fallback) => (typeof window !== 'undefined' && typeof window.t === 'function' ? window.t(key, fallback) : fallback);
 const sampleRate = 192000;    // Do not touch - this value is automatically updated via the config file
 const MPXmode = "auto";    // Do not touch - this value is automatically updated via the config file
 const MPXStereoDecoder = "off";    // Do not touch - this value is automatically updated via the config file
@@ -789,15 +791,15 @@ const MeterTiltCalibration = -900;    // Do not touch - this value is automatica
 
       const el = document.createElement("div");
       el.innerHTML = `
-        <div style="margin-bottom: 8px; font-weight: bold;">Signal Chart Zoom Controls</div>
-        <div style="margin-bottom: 4px;">• Scroll wheel  Horizontal zoom (time)</div>
-        <div style="margin-bottom: 4px;">• Ctrl + Scroll wheel  Vertical zoom (level)</div>
-        <div style="margin-bottom: 4px;">• Left-click + Drag  Pan vertically</div>
-        <div style="margin-bottom: 4px;">• Right-click  Reset zoom</div>
+        <div style="margin-bottom: 8px; font-weight: bold;">${mmText('plugin.metricsMonitor.analyzerZoomControls', 'Signal Chart Zoom Controls')}</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerScrollWheel', 'Scroll wheel  Horizontal zoom (time)')}</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerCtrlScrollWheel', 'Ctrl + Scroll wheel  Vertical zoom (level)')}</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerLeftClickDrag', 'Left-click + Drag  Pan vertically')}</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerRightClick', 'Right-click  Reset zoom')}</div>
         <div style="margin-top: 5px; border-top: 1px solid rgba(143, 234, 255, 0.2); padding-top: 5px;"></div>
-        <div style="margin-bottom: 4px;">• Ctrl + ↑ / ↓  Vertical zoom in/out</div>
-        <div style="margin-bottom: 4px;">• Ctrl + ← / →  Horizontal zoom in/out</div>
-        <div style="margin-bottom: 4px;">• Ctrl + Space  Reset zoom</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerCtrlArrowsVertical', 'Ctrl + ↑ / ↓  Vertical zoom in/out')}</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerCtrlArrowsHorizontal', 'Ctrl + ← / →  Horizontal zoom in/out')}</div>
+        <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.analyzerCtrlSpace', 'Ctrl + Space  Reset zoom')}</div>
       `;
       el.style.cssText = `
         position:absolute; background: linear-gradient(to bottom, rgba(0, 40, 70, 0.95), rgba(0, 25, 50, 0.95));

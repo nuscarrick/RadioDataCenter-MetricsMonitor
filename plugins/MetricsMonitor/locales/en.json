@@ -1,0 +1,41 @@
+{
+  "plugin": {
+    "mpxSignal": "MPX/Signal",
+    "metricsMonitor": {
+      "spectrumView": "Spectrum view",
+      "clickPlayToShow": "Click play to show",
+      "left": "LEFT",
+      "right": "RIGHT",
+      "signal": "Signal",
+      "clickHereOrPressNumber": "Click here or press a number",
+      "connectionIssueTitle": "Connection issue",
+      "connectionIssueMessage": "MPX data isn't coming through — this is often a slow or unstable connection. Try reloading the page.",
+      "toChangeDisplayMode": "to change the display mode.",
+      "power": "POWER",
+      "waitingForData": "Waiting for data...",
+      "fmAudioSpectrum": "FM Audio Spectrum",
+      "fmBasebandSpectrum": "FM Baseband Spectrum",
+      "mpxSpectrum": "MPX Spectrum",
+      "spectrumAnalyzer": "Spectrum Analyzer",
+      "oscilloscope": "Oscilloscope",
+      "SIGNAL": "SIGNAL",
+      "multipath": "Multipath",
+      "waveform": "Waveform",
+      "zoomControls": "Zoom Controls",
+      "scrollWheel": "Scroll wheel: Horizontal zoom",
+      "ctrlScrollWheel": "Ctrl + Scroll wheel: Vertical zoom",
+      "leftClickDrag": "Left-click + Drag: Pan view",
+      "rightClick": "Right-click: Reset zoom",
+      "ctrlArrows": "Ctrl + Arrows: Fine Adjust",
+      "ctrlSpace": "Ctrl + Space: Reset",
+      "analyzerZoomControls": "Signal Chart Zoom Controls",
+      "analyzerScrollWheel": "Scroll wheel  Horizontal zoom (time)",
+      "analyzerCtrlScrollWheel": "Ctrl + Scroll wheel  Vertical zoom (level)",
+      "analyzerLeftClickDrag": "Left-click + Drag  Pan vertically",
+      "analyzerRightClick": "Right-click  Reset zoom",
+      "analyzerCtrlArrowsVertical": "Ctrl + ↑ / ↓  Vertical zoom in/out",
+      "analyzerCtrlArrowsHorizontal": "Ctrl + ← / →  Horizontal zoom in/out",
+      "analyzerCtrlSpace": "Ctrl + Space  Reset zoom"
+    }
+  }
+}

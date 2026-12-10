@@ -33,6 +33,7 @@ const dgram = require("dgram"); // Required for UDP communication
 // Import core server utilities for logging and configuration
 // These paths assume the standard file structure of the FM-DX-Webserver
 const { logInfo, logError, logWarn } = require("./../../server/console");
+const { internalHeaders } = require("./../../server/helpers/internalAuth");
 const mainConfig = require("./../../config.json");
 
 // Optional: older webservers have no Slack helper. Losing the alert is bad;
@@ -1317,7 +1318,7 @@ if (!ENABLE_MPX && MPX_INPUT_CARD === ""){
 
     logInfo("[MPX] Connecting to /data_plugins:", url);
 
-    dataPluginsWs = new WebSocket(url);
+    dataPluginsWs = new WebSocket(url, { headers: internalHeaders("metricsmonitor") });
     backpressureHits = 0;
 
     dataPluginsWs.on("open", () => {

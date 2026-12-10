@@ -13,6 +13,8 @@
 ///////////////////////////////////////////////////////////////
 
 (() => {
+  // Plugin texts from plugins/MetricsMonitor/locales (window.t: `t` is a local name in several drawing functions).
+  const mmText = (key, fallback) => (typeof window !== 'undefined' && typeof window.t === 'function' ? window.t(key, fallback) : fallback);
 const sampleRate = 192000;    // Do not touch - this value is automatically updated via the config file
 const MPXmode = "auto";    // Do not touch - this value is automatically updated via the config file
 const MPXStereoDecoder = "off";    // Do not touch - this value is automatically updated via the config file
@@ -442,14 +444,14 @@ function createAnalyzerInstance(containerId = "level-meter-container", options =
     tooltipElement = document.createElement("div");
     tooltipElement.id = `mpx-zoom-tooltip-${instanceKey}`;
     tooltipElement.innerHTML = `
-      <div style="margin-bottom: 5px; font-weight: bold;">Zoom Controls</div>
-      <div style="margin-bottom: 4px;">• Scroll wheel: Horizontal zoom</div>
-      <div style="margin-bottom: 4px;">• Ctrl + Scroll wheel: Vertical zoom</div>
-      <div style="margin-bottom: 4px;">• Left-click + Drag: Pan view</div>
-      <div style="margin-bottom: 4px;">• Right-click: Reset zoom</div>
+      <div style="margin-bottom: 5px; font-weight: bold;">${mmText('plugin.metricsMonitor.zoomControls', 'Zoom Controls')}</div>
+      <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.scrollWheel', 'Scroll wheel: Horizontal zoom')}</div>
+      <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.ctrlScrollWheel', 'Ctrl + Scroll wheel: Vertical zoom')}</div>
+      <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.leftClickDrag', 'Left-click + Drag: Pan view')}</div>
+      <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.rightClick', 'Right-click: Reset zoom')}</div>
       <div style="margin-top: 5px; border-top: 1px solid rgba(143, 234, 255, 0.2); padding-top: 5px;"></div>
-      <div style="margin-bottom: 4px;">• Ctrl + Arrows: Fine Adjust</div>
-      <div style="margin-bottom: 4px;">• Ctrl + Space: Reset</div>
+      <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.ctrlArrows', 'Ctrl + Arrows: Fine Adjust')}</div>
+      <div style="margin-bottom: 4px;">• ${mmText('plugin.metricsMonitor.ctrlSpace', 'Ctrl + Space: Reset')}</div>
     `;
     tooltipElement.style.cssText = `
       position: absolute;
