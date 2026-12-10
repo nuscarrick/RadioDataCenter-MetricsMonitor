@@ -1,5 +1,15 @@
 # MetricsMonitor
 
+> **RadioDataCenter version 1.1** for FMSCAN tuners, based on MetricsMonitor V2.8 by Highpoint (GPL-3.0).
+>
+> - Texts come from the tuner's locale files (`plugins/MetricsMonitor/locales/en.json`, `tr.json`).
+> - The server part opens the tuner's internal `/data_plugins` socket with the tuner's start-up secret when the core has `server/helpers/internalAuth.js` (FMSCAN core); other cores work without it.
+> - MPX watchdog with Slack alerts (via the tuner's Slack helper, when present).
+> - No GitHub update check: the page talks only to its own tuner.
+> - At start the server part writes the values from `plugins_configs/metricsmonitor.json` into the client scripts, so on a device those files differ from the repository after the first start.
+>
+> The original description follows.
+
 FMDX Webserver Monitor plugin for displaying RDS and RF information, volume, equalizers, spectrum analyzer and oscilloscope for FM audio, FM baseband and MPX signal.
 
 <img width="1211" height="842" alt="Screenshot 2026-04-14 233011" src="https://github.com/user-attachments/assets/ab4b3ca8-271c-4498-bb53-311e68477b1a" />
