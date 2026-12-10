@@ -1,16 +1,14 @@
-//////////////////////////////////////////////////////////////////
-//                                                              //
-//  METRICSMONITOR SERVER SCRIPT FOR FM-DX-WEBSERVER  (V2.8)    //
-//                                                              //
-//  by Highpoint                     last update: 14.04.2026    //
-//                                                              //
-//  Thanks for support by                                       //
-//  Jeroen Platenkamp, Bkram, Wötkylä, AmateurAudioDude         //
-//  GOR and Bojcha                                              //
-//                                                              //
-//  https://github.com/Highpoint2000/metricsmonitor             //
-//                                                              //
-//////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////
+//  METRICSMONITOR SERVER SCRIPT FOR FM-DX-WEBSERVER (V1.1)       //
+//                                                                //
+//  Author: RadioDataCenter                                       //
+//  https://github.com/nuscarrick/RadioDataCenter-MetricsMonitor  //
+//                                                                //
+//  Based on MetricsMonitor V2.8 by Highpoint (GPL-3.0),          //
+//  https://github.com/Highpoint2000/metricsmonitor               //
+//  Thanks for support by Jeroen Platenkamp, Bkram, Wötkylä,      //
+//  AmateurAudioDude, GOR and Bojcha                              //
+////////////////////////////////////////////////////////////////////
 
 // ====================================================================================
 //  DEBUG CONFIGURATION

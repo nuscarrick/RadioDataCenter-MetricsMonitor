@@ -1,16 +1,14 @@
-/////////////////////////////////////////////////////////////////
-//                                                             //
-//  METRICSMONITOR CLIENT SCRIPT FOR FM-DX-WEBSERVER (V2.8)    //
-//                                                             //
-//  by Highpoint               last update: 14.04.2026         //
-//                                                             //
-//  Thanks for support by                                      //
-//  Jeroen Platenkamp, Bkram, Wötkylä, AmateurAudioDude        //
-//  GOR and Bojcha                                             //
-//                                                             //
-//  https://github.com/Highpoint2000/metricsmonitor            //
-//                                                             //
-/////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////
+//  METRICSMONITOR CLIENT SCRIPT FOR FM-DX-WEBSERVER (V1.1)       //
+//                                                                //
+//  Author: RadioDataCenter                                       //
+//  https://github.com/nuscarrick/RadioDataCenter-MetricsMonitor  //
+//                                                                //
+//  Based on MetricsMonitor V2.8 by Highpoint (GPL-3.0),          //
+//  https://github.com/Highpoint2000/metricsmonitor               //
+//  Thanks for support by Jeroen Platenkamp, Bkram, Wötkylä,      //
+//  AmateurAudioDude, GOR and Bojcha                              //
+////////////////////////////////////////////////////////////////////
 
 (() => {
   // Plugin texts from plugins/MetricsMonitor/locales (window.t: `t` is a local name in several drawing functions).
@@ -49,7 +47,7 @@ const PeakMode = "dynamic";    // Do not touch - this value is automatically upd
 const PeakColorFixed = "rgb(251, 174, 38)";    // Do not touch - this value is automatically updated via the config file
 const MeterTiltCalibration = -900;    // Do not touch - this value is automatically updated via the config file
 
-  const plugin_version = "1.0";
+  const plugin_version = "1.1";
 
   const CONFIG = {
     MODULE_SEQUENCE: Array.isArray(MODULE_SEQUENCE) ? MODULE_SEQUENCE : [0],
